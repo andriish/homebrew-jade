@@ -16,6 +16,11 @@ class Cernlib < Formula
     regex(/href=.*?cernlib(?:-cernlib)?[._-](\d{4}(?:\.\d+)+)-free\.t/i)
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/andriish/jade"
+    sha256 cellar: :any, arm64_golden_gate: "853246232c392ca9301d36f0f48d8cb62a09645ebf02e117d79e9b0bb679b122"
+  end
+
   option "with-test", "Test during installation"
 
   depends_on "cmake" => :build
