@@ -19,6 +19,11 @@ class Jade < Formula
 
   head "https://github.com/andriish/JADE.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/andriish/jade"
+    sha256 cellar: :any, arm64_golden_gate: "c53b16715698fefea17c36f8ee827ee321b64d3458a1f449c632ae98e0ed80f3"
+  end
+
   depends_on "cmake" => :build
   depends_on "gcc"
   depends_on "andriish/jade/cernlib"
