@@ -11,7 +11,7 @@ on:
         description: 'Formulae to build, in this order (a subset of: cernlib hepmc3 jade)'
         default: 'cernlib hepmc3 jade'
   push:
-    branches: [main]
+    branches: [master]
     paths: ['Formula/**']
 
 permissions:

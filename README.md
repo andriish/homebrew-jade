@@ -45,7 +45,7 @@ uninstalled first. Pythia8 is `brew install pythia` (homebrew-core).
 ## Maintenance
 
 To update a formula (a new version of the JADE software: the commit in the `url`, the date in the `version`, the `sha256` of the
-archive), change it and push to `main`. The workflow `.github/workflows/bottles.yml` then removes the old `bottle do` block,
+archive), change it and push to `master`. The workflow `.github/workflows/bottles.yml` then removes the old `bottle do` block,
 builds the bottle on the newest macOS image, uploads it to GitHub Packages and commits the new block. It can also be started by
 hand with the list of the formulae (`cernlib hepmc3 jade`, in this order, `jade` links the other two). A change of `cernlib` or
 `hepmc3` rebuilds `jade` as well. If a formula changes without a new version (a new patch, a new dependency), add or increase
