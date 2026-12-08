@@ -15,6 +15,11 @@ class Hepmc3 < Formula
     regex(/href=.*?HepMC3[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/andriish/jade"
+    sha256 cellar: :any, arm64_golden_gate: "d93d96ff2edb2dc4d9088b6652ae0bd448c9357f86041199a645d9ada006a951"
+  end
+
   option "with-test", "Test during installation"
 
   depends_on "cmake" => [:build, :test]
