@@ -52,14 +52,21 @@ jobs:
           # the formulae changed by the push and those without a bottle block, plus those that link
           # them (jade links cernlib and hepmc3)
           changed=$(git diff --name-only HEAD^ HEAD -- Formula | sed 's|Formula/||; s|\.rb$||' | tr '\n' ' ')
+          # only the formulae that are in the tap (a deleted one is listed by git diff too)
+          present=""
           for f in cernlib hepmc3 jade; do
+            [ -f "Formula/$f.rb" ] && present="$present $f"
+          done
+          for f in $present; do
             grep -q '^  bottle do' "Formula/$f.rb" || changed="$changed $f"
           done
           list=""
-          for f in cernlib hepmc3 jade; do
+          for f in $present; do
             case " $changed " in *" $f "*) list="$list $f";; esac
           done
-          case " $list " in *" cernlib "*|*" hepmc3 "*) case " $list " in *" jade "*) ;; *) list="$list jade";; esac;; esac
+          case " $present " in *" jade "*)
+            case " $list " in *" cernlib "*|*" hepmc3 "*) case " $list " in *" jade "*) ;; *) list="$list jade";; esac;; esac;;
+          esac
         fi
         echo "FORMULAE=$list" >> "$GITHUB_ENV"
         echo "Formulae: $list"
