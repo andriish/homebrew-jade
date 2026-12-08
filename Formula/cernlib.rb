@@ -9,11 +9,6 @@ class Cernlib < Formula
   sha256 "093bd11997590ddb18af9e681bce4c319dcea0c79f2fa73d6a7b306edcf496d0"
   license "GPL-2.0-or-later"
 
-  bottle do
-    root_url "https://ghcr.io/v2/andriish/jade"
-    rebuild 289417
-    sha256 cellar: :any, arm64_golden_gate: "2a38b5fdac7c88bdcab8481994ef413e17e615c10f84d89f9eaa3ba25d7dfe89"
-  end
 
   # Releases are in one directory per year: update the year when a new one starts.
   livecheck do

@@ -9,11 +9,6 @@ class Hepmc3 < Formula
   sha256 "08240160b0f28dc3293aa4d61ce65e2d67cd597acf6faca439f2e46625f7e793"
   license "LGPL-3.0-or-later"
 
-  bottle do
-    root_url "https://ghcr.io/v2/andriish/jade"
-    rebuild 7101333
-    sha256 cellar: :any, arm64_golden_gate: "b1d234664b4807298d94b5ae11acf5e5b7b13bb9f7deaebd0f1ecabfe4518c60"
-  end
 
   livecheck do
     url "https://hepmc.web.cern.ch/hepmc/"

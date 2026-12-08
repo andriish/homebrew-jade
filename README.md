@@ -19,7 +19,7 @@ build the JADE software from its repository (`sh jadeinstall.sh --toolchain=GNU-
 
 ## Bottles
 
-The bottles (pre-built packages) are on GitHub Packages, `ghcr.io/andriish/jade/<formula>`, for the newest macOS
+The bottles (pre-built packages) are on GitHub Packages, `ghcr.io/andriish/homebrew-jade/<formula>`, built and uploaded by the workflow of this tap, for the newest macOS
 (macOS 27, arm64) and are poured into the standard Homebrew prefix (`/opt/homebrew`). On another macOS version, or
 on an Intel Mac, Homebrew builds the formulae from source, which takes hours. The packages must be public (package
 settings, "Change visibility") for the anonymous download, the first time they are pushed.

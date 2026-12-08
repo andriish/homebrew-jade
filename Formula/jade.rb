@@ -17,11 +17,6 @@ class Jade < Formula
   # no licence file upstream; individual files keep the licence notices they came with
   license :cannot_represent
 
-  bottle do
-    root_url "https://ghcr.io/v2/andriish/jade"
-    rebuild 11467748
-    sha256 cellar: :any, arm64_golden_gate: "109034271ce228e2a7d19ab785949ef10516d0ac12b23083d34256228c3deef8"
-  end
   head "https://github.com/andriish/JADE.git", branch: "master"
 
   depends_on "cmake" => :build
