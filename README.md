@@ -10,7 +10,7 @@ brew install andriish/jade/jade
 
 | Formula | Version | Origin |
 |---|---|---|
-| `jade` | 2026.11.0.20261207 | the JADE software: a snapshot of the `master` branch of [andriish/JADE](https://github.com/andriish/JADE) (commit `87d2752`), the counterpart of the RPM `JADE.spec` of [HEPrpms](https://github.com/andriish/HEPrpms) (branch `JADE`); all programs, the static libraries, `share/JADESOFT` (calibration, luminosity table, data files) and the CMake configuration `share/JADE/cmake/JADEConfig.cmake` in one keg. Depends on `cernlib`, `hepmc3`, `gcc`, `root`, `openmotif`, `libx11`, `python@3.14` (for `manage_jade_data`) |
+| `jade` | 2026.11.0.20261208 | the JADE software: a snapshot of the `master` branch of [andriish/JADE](https://github.com/andriish/JADE) (commit `07dc888`), the counterpart of the RPM `JADE.spec` of [HEPrpms](https://github.com/andriish/HEPrpms) (branch `JADE`); all programs, the static libraries, `share/JADESOFT` (calibration, luminosity table, data files) and the CMake configuration `share/JADE/cmake/JADEConfig.cmake` in one keg. Depends on `cernlib`, `hepmc3`, `gcc`, `root`, `openmotif`, `libx11`, `python@3.14` (for `manage_jade_data`) |
 | `cernlib` | 2026.11.01.1 | based on the recipe of [davidchall/homebrew-hep](https://github.com/davidchall/homebrew-hep), plus `CMAKE_POLICY_VERSION_MINIMUM=3.5` for CMake 4 |
 | `hepmc3` | 3.3.1 | based on the recipe of davidchall/homebrew-hep, updated to the release from the [HepMC3 project page](https://hepmc.web.cern.ch/hepmc/); no Python bindings, no ROOT I/O, examples not built |
 

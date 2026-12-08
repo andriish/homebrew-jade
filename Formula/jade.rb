@@ -11,18 +11,14 @@ class Jade < Formula
 
   desc "Software of the JADE experiment at PETRA (DESY)"
   homepage "https://github.com/andriish/JADE"
-  url "https://github.com/andriish/JADE/archive/87d2752eb90421ea9a9f2aebb35671c7086bbb0d.tar.gz"
-  version "2026.11.0.20261207"
-  sha256 "570565d1b468b5e9ab80d8bbb0012bfb0a3fccb55e8d626a855eea4c2324ca91"
+  url "https://github.com/andriish/JADE/archive/07dc888044e4f699e2ff22d5982357d85c1bb4e5.tar.gz"
+  version "2026.11.0.20261208"
+  sha256 "f631e6d9c71a440f1299b4eedffacd9f46a02d539ff65595a37cd6514f53ddc8"
   # no licence file upstream; individual files keep the licence notices they came with
   license :cannot_represent
 
   head "https://github.com/andriish/JADE.git", branch: "master"
 
-  bottle do
-    root_url "https://ghcr.io/v2/andriish/jade"
-    sha256 cellar: :any, arm64_golden_gate: "c53b16715698fefea17c36f8ee827ee321b64d3458a1f449c632ae98e0ed80f3"
-  end
 
   depends_on "cmake" => :build
   depends_on "gcc"
