@@ -1,0 +1,99 @@
+name: bottles
+# Builds the bottles of the formulae of this tap on the newest macOS image (macOS 27, arm64),
+# pushes them to GitHub Packages (ghcr.io/<owner>/jade/<formula>) and commits the bottle block of
+# each formula. Run it after a formula was changed (new version, new dependency, new patch): it
+# removes the old bottle block, so that a stale one is never kept. cernlib, hepmc3 and jade are
+# built in this order, since jade links the other two.
+on:
+  workflow_dispatch:
+    inputs:
+      formulae:
+        description: 'Formulae to build, in this order (a subset of: cernlib hepmc3 jade)'
+        default: 'cernlib hepmc3 jade'
+  push:
+    branches: [main]
+    paths: ['Formula/**']
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  bottle:
+    # the commit with the new bottle blocks must not start the workflow again
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: xcode-27
+    timeout-minutes: 360
+    env:
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_ANALYTICS: 1
+      HOMEBREW_GITHUB_PACKAGES_USER: ${{ github.actor }}
+      HOMEBREW_GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 2
+
+    - name: Link this checkout as the tap andriish/jade
+      run: |
+        owner=$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')
+        mkdir -p "$(brew --repository)/Library/Taps/$owner"
+        ln -s "$PWD" "$(brew --repository)/Library/Taps/$owner/homebrew-jade"
+        # recent Homebrew refuses to load formulae of an untrusted tap (older versions have no `brew trust`)
+        brew trust "$owner/jade" || true
+        echo "TAP=$owner/jade" >> "$GITHUB_ENV"
+
+    - name: Select the formulae
+      run: |
+        if [ "${{ github.event_name }}" = workflow_dispatch ]; then
+          list="${{ github.event.inputs.formulae }}"
+        else
+          # the formulae changed by the push, plus those that link them (jade links cernlib and hepmc3)
+          changed=$(git diff --name-only HEAD^ HEAD -- Formula | sed 's|Formula/||; s|\.rb$||')
+          list=""
+          for f in cernlib hepmc3 jade; do
+            case " $changed " in *" $f "*) list="$list $f";; esac
+          done
+          case " $list " in *" cernlib "*|*" hepmc3 "*) case " $list " in *" jade "*) ;; *) list="$list jade";; esac;; esac
+        fi
+        echo "FORMULAE=$list" >> "$GITHUB_ENV"
+        echo "Formulae: $list"
+
+    - name: Build, test and bottle
+      run: |
+        set -e
+        root_url="https://ghcr.io/v2/$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')/jade"
+        mkdir bottles
+        for f in $FORMULAE; do
+          # remove the old bottle block
+          python3 -I - "Formula/$f.rb" <<'PY'
+        import re, sys
+        p = sys.argv[1]
+        s = open(p).read()
+        open(p, "w").write(re.sub(r"\n  bottle do\n.*?\n  end\n", "\n", s, count=1, flags=re.S))
+        PY
+          brew install --build-bottle --verbose "$TAP/$f"
+          brew test --verbose "$TAP/$f"
+          (cd bottles && brew bottle --json --root-url="$root_url" "$TAP/$f")
+          # the bottles of this tap are poured into the standard prefix
+          (cd bottles && brew pr-upload --upload-only --root-url="$root_url")
+          (cd bottles && brew bottle --merge --write --no-commit ./*"$f"*.json)
+          rm -f bottles/*.json
+        done
+        git diff --stat
+
+    - name: Commit the bottle blocks
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git add Formula
+        git diff --cached --quiet || git commit -m "bottles: $FORMULAE [skip ci]"
+        git push
+
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: bottles
+        path: bottles/
+        retention-days: 7
