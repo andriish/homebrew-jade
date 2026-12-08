@@ -12,7 +12,7 @@ on:
         default: 'cernlib hepmc3 jade'
   push:
     branches: [master]
-    paths: ['Formula/**']
+    paths: ['Formula/**', '.github/workflows/bottles.yml']
 
 permissions:
   contents: write
@@ -49,8 +49,12 @@ jobs:
         if [ "${{ github.event_name }}" = workflow_dispatch ]; then
           list="${{ github.event.inputs.formulae }}"
         else
-          # the formulae changed by the push, plus those that link them (jade links cernlib and hepmc3)
-          changed=$(git diff --name-only HEAD^ HEAD -- Formula | sed 's|Formula/||; s|\.rb$||')
+          # the formulae changed by the push and those without a bottle block, plus those that link
+          # them (jade links cernlib and hepmc3)
+          changed=$(git diff --name-only HEAD^ HEAD -- Formula | sed 's|Formula/||; s|\.rb$||' | tr '\n' ' ')
+          for f in cernlib hepmc3 jade; do
+            grep -q '^  bottle do' "Formula/$f.rb" || changed="$changed $f"
+          done
           list=""
           for f in cernlib hepmc3 jade; do
             case " $changed " in *" $f "*) list="$list $f";; esac
