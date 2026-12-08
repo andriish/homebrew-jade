@@ -1,6 +1,6 @@
 name: bottles
 # Builds the bottles of the formulae of this tap on the newest macOS image (macOS 27, arm64),
-# pushes them to GitHub Packages (ghcr.io/<owner>/homebrew-jade/<formula>) and commits the bottle block of
+# pushes them to GitHub Packages (ghcr.io/<owner>/jade/<formula>: Homebrew names the packages of the tap <owner>/jade so) and commits the bottle block of
 # each formula. Run it after a formula was changed (new version, new dependency, new patch): it
 # removes the old bottle block, so that a stale one is never kept. cernlib, hepmc3 and jade are
 # built in this order, since jade links the other two.
@@ -67,7 +67,7 @@ jobs:
     - name: Build, test and bottle
       run: |
         set -e
-        root_url="https://ghcr.io/v2/$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')/homebrew-jade"
+        root_url="https://ghcr.io/v2/$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')/jade"
         mkdir bottles
         for f in $FORMULAE; do
           # remove the old bottle block
