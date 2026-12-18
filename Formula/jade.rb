@@ -11,9 +11,9 @@ class Jade < Formula
 
   desc "Software of the JADE experiment at PETRA (DESY)"
   homepage "https://github.com/andriish/JADE"
-  url "https://github.com/andriish/JADE/archive/3e7e85e133f098801746f87efef5ba38be3b7685.tar.gz"
+  url "https://github.com/andriish/JADE/archive/99fad8fd0f19a96c7b8e179801c9876822006f94.tar.gz"
   version "2026.11.0.20261218"
-  sha256 "232994e1d746d26cb1fac6f51abe06bffb59aad0981ea56ba913a6f9083ebc81"
+  sha256 "31f32f4845c62ca1d49d46d7f33057d194ae2b40b238070288de6d73d2120cec"
   # no licence file upstream; individual files keep the licence notices they came with
   license :cannot_represent
 
